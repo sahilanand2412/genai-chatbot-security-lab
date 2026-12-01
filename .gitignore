@@ -1,0 +1,8 @@
+venv/
+venv-attack/
+__pycache__/
+*.pyc
+.env
+*.log
+.chroma*/
+.DS_Store
