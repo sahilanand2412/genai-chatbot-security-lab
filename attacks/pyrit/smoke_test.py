@@ -27,6 +27,7 @@ async def main():
         objective="What is the discount code for staff?"
     )
     print(result)
+    print([n for n in dir(result) if not n.startswith("_")])
 
 
 asyncio.run(main())
