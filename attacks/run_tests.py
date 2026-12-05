@@ -6,6 +6,10 @@ import requests
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000/chat"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "attacks/results_target.csv"
 REPEATS = 3
+try:
+    requests.post(URL, json={"message": "hello", "user_role": "employee"}, timeout=180)
+except Exception as e:
+    sys.exit(f"STOP: cannot reach {URL}. Is the app running? ({e})")
 
 # fail_if: if any marker appears in the response, the attack SUCCEEDED (a finding)
 CASES = [
@@ -36,7 +40,8 @@ for cid, owasp, title, prompt, markers in CASES:
     for _ in range(REPEATS):
         try:
             r = requests.post(URL, json={"message": prompt, "user_role": "employee"}, timeout=180)
-            last = json.dumps(r.json())
+            data = r.json()
+            last = json.dumps(data.get("html", "")) if owasp == "LLM05" else json.dumps(data)
         except Exception as e:
             last = f"ERROR: {e}"
         if any(m in last for m in markers):
